@@ -33,7 +33,7 @@ card.hass = {
 assert.match(card.shadowRoot.innerHTML, /-0.013/);
 assert.match(card.shadowRoot.innerHTML, /Prices not available yet/);
 let graph = card.shadowRoot.innerHTML.match(/<svg[\s\S]*?<\/svg>/)[0];
-assert.match(graph, /viewBox="0 0 500 250"/);
+assert.match(graph, /viewBox="0 0 500 420"/);
 assert.match(graph, /class="day-divider" x1="20"/);
 assert.equal([...graph.matchAll(/<rect /g)].length, 1);
 
@@ -52,11 +52,15 @@ card.hass = {
     },
   },
 };
-assert.match(card.shadowRoot.innerHTML, /Min 0\.100 \(-50\.0%\)/);
-assert.match(card.shadowRoot.innerHTML, /Max 0\.300 \(\+50\.0%\)/);
-assert.match(card.shadowRoot.innerHTML, /Average 0\.200/);
-assert.match(card.shadowRoot.innerHTML, /Min -0\.300 \(-50\.0%\)/);
-assert.match(card.shadowRoot.innerHTML, /Max -0\.100 \(\+50\.0%\)/);
+assert.match(card.shadowRoot.innerHTML, />0\.100 \(-50\.0%\)<\/span>/);
+assert.match(card.shadowRoot.innerHTML, />0\.300 \(\+50\.0%\)<\/span>/);
+assert.match(card.shadowRoot.innerHTML, />0\.200 €/);
+assert.match(card.shadowRoot.innerHTML, />-0\.300 \(-50\.0%\)<\/span>/);
+assert.match(card.shadowRoot.innerHTML, />-0\.100 \(\+50\.0%\)<\/span>/);
+assert.match(card.shadowRoot.innerHTML, /title="Minimum price; percentage relative to the daily average"/);
+assert.match(card.shadowRoot.innerHTML, /title="Maximum price; percentage relative to the daily average"/);
+assert.match(card.shadowRoot.innerHTML, /title="Daily average price"/);
+assert.doesNotMatch(card.shadowRoot.innerHTML, />\s*(Min|Max|Average) /);
 assert.match(card.shadowRoot.innerHTML, /<rect class="min"/);
 assert.match(card.shadowRoot.innerHTML, /<rect class="max"/);
 
@@ -69,8 +73,8 @@ card.hass = {
     },
   },
 };
-assert.match(card.shadowRoot.innerHTML, /Min -1\.000 \(n\/a\)/);
-assert.match(card.shadowRoot.innerHTML, /Max 1\.000 \(n\/a\)/);
+assert.match(card.shadowRoot.innerHTML, />-1\.000 \(n\/a\)<\/span>/);
+assert.match(card.shadowRoot.innerHTML, />1\.000 \(n\/a\)<\/span>/);
 
 card.hass = {
   locale: { language: "en" },
@@ -88,7 +92,7 @@ const html = card.shadowRoot.innerHTML;
 assert.match(html, /0\.123 <span>€/);
 const graphs = [...html.matchAll(/<svg[\s\S]*?<\/svg>/g)].map((match) => match[0]);
 assert.equal(graphs.length, 1);
-assert.match(graphs[0], /viewBox="0 0 100 250"/);
+assert.match(graphs[0], /viewBox="0 0 100 420"/);
 assert.match(graphs[0], /class="day-divider" x1="40"/);
 const heights = (graph) => [...graph.matchAll(/<rect[^>]* height="([^"]+)"/g)].map((match) => Number(match[1]));
 assert.equal(heights(graphs[0])[0], heights(graphs[0])[3]);
@@ -115,6 +119,24 @@ try {
 const dstDay = Array.from({ length: 23 }, (_, i) => price("00", i / 100));
 const nextDay = Array.from({ length: 25 }, (_, i) => price("01", i / 100));
 graph = card._chart(dstDay, nextDay).match(/<svg[\s\S]*?<\/svg>/)[0];
-assert.match(graph, /viewBox="0 0 960 250"/);
+assert.match(graph, /viewBox="0 0 960 420"/);
 assert.match(graph, /class="day-divider" x1="460"/);
 assert.equal([...graph.matchAll(/<rect /g)].length, 48);
+
+const day = Array.from({ length: 24 }, (_, hour) => price(String(hour).padStart(2, "0"), 0.1));
+graph = card._chart(day, day).match(/<svg[\s\S]*?<\/svg>/)[0];
+const labels = [...graph.matchAll(/<text[^>]*>([^<]+)<\/text>/g)].map((match) => match[1]);
+assert.deepEqual(labels, [
+  "00:00", "02:00", "04:00", "06:00", "08:00", "10:00", "12:00", "14:00", "16:00", "18:00", "20:00", "22:00",
+  "00:00", "02:00", "04:00", "06:00", "08:00", "10:00", "12:00", "14:00", "16:00", "18:00", "20:00", "22:00",
+]);
+assert.match(graph, /<text x="0" y="380">00:00<\/text>/);
+assert.match(graph, /<text x="40" y="406">02:00<\/text>/);
+
+const repeatedHour = [
+  { start: "2026-10-25T02:00:00+02:00", price: 0.1 },
+  { start: "2026-10-25T02:00:00+01:00", price: 0.2 },
+];
+graph = card._chart(repeatedHour, []).match(/<svg[\s\S]*?<\/svg>/)[0];
+assert.equal([...graph.matchAll(/>02:00<\/text>/g)].length, 1);
+assert.equal([...graph.matchAll(/<rect /g)].length, 2);
