@@ -2,6 +2,7 @@
 
 import asyncio
 from datetime import datetime, timedelta
+import logging
 from pathlib import Path
 
 import aiohttp
@@ -14,6 +15,7 @@ from .const import CARD_URL, DOMAIN, SOURCE_URL
 from .parser import BRUSSELS, parse_prices
 
 PLATFORMS = [Platform.SENSOR]
+_LOGGER = logging.getLogger(__name__)
 
 
 async def async_setup(hass, config):
@@ -40,7 +42,7 @@ async def async_setup_entry(hass, entry):
             raise UpdateFailed(f"Could not retrieve Luminus prices: {err}") from err
 
     coordinator = DataUpdateCoordinator(
-        hass, name=DOMAIN, update_method=fetch_prices, update_interval=timedelta(minutes=15)
+        hass, _LOGGER, name=DOMAIN, update_method=fetch_prices, update_interval=timedelta(minutes=15)
     )
     await coordinator.async_config_entry_first_refresh()
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coordinator

@@ -4,9 +4,9 @@
   "codeowners": [],
   "config_flow": true,
   "dependencies": ["http"],
-  "documentation": "https://my.luminusbusiness.be/market-info/nl/dynamic-prices/",
+  "documentation": "https://github.com/halftime/HomeAssistant-Luminus-Belpex",
   "integration_type": "service",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/YOUR_USERNAME/YOUR_REPOSITORY/issues",
-  "version": "1.0.0"
+  "issue_tracker": "https://github.com/halftime/HomeAssistant-Luminus-Belpex/issues",
+  "version": "1.0.1"
 }

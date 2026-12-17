@@ -12,15 +12,10 @@ included. Tomorrow's prices normally appear after 14:00 Brussels time.
 
 ## Install with HACS
 
-This folder is not yet a published GitHub repository. To make it installable:
-
-1. Create a public GitHub repository, upload these files to its root, and replace
-   the placeholder `issue_tracker` URL in
-   `custom_components/luminus_belpex/manifest.json` with that repository's
-   actual issues URL. Update `documentation` to your repository's README.
-2. In HACS, choose **Custom repositories**, add the repository URL with category
+1. In HACS, choose **Custom repositories**, add
+   `https://github.com/halftime/HomeAssistant-Luminus-Belpex` with category
    **Integration**, and download **Luminus Belpex**.
-3. Restart Home Assistant. Under **Settings → Devices & services → Add
+2. Restart Home Assistant. Under **Settings → Devices & services → Add
    integration**, add **Luminus Belpex**.
 
 It will be available via that custom repository; listing in the public HACS
