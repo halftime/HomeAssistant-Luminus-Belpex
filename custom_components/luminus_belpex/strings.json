@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Luminus Belpex",
+        "description": "Set up the public Luminus wholesale electricity prices."
+      }
+    },
+    "abort": {
+      "already_configured": "Luminus Belpex is already configured."
+    }
+  }
+}
