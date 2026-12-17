@@ -73,9 +73,9 @@ class LuminusBelpexCard extends HTMLElement {
       summaries.push(`<section>
         <h3>${title} <small>${dateFormat.format(new Date(data[0].start))}</small></h3>
         <div class="range">
-          <span class="min" title="Minimum price; percentage relative to the daily average" aria-label="Minimum ${min.toFixed(3)} euros per kilowatt-hour, ${difference(min)} relative to the daily average">${min.toFixed(3)} (${difference(min)})</span> ·
-          <span class="max" title="Maximum price; percentage relative to the daily average" aria-label="Maximum ${max.toFixed(3)} euros per kilowatt-hour, ${difference(max)} relative to the daily average">${max.toFixed(3)} (${difference(max)})</span> €/kWh
-          <div><span title="Daily average price" aria-label="Daily average ${average.toFixed(3)} euros per kilowatt-hour">${average.toFixed(3)} €/kWh</span></div>
+          <div><span class="min" title="Minimum price; percentage relative to the daily average" aria-label="Minimum ${min.toFixed(3)} euros per kilowatt-hour, ${difference(min)} relative to the daily average">${min.toFixed(3)} (${difference(min)})</span></div>
+          <div><span title="Daily average price" aria-label="Daily average ${average.toFixed(3)} euros per kilowatt-hour">${average.toFixed(3)}</span></div>
+          <div><span class="max" title="Maximum price; percentage relative to the daily average" aria-label="Maximum ${max.toFixed(3)} euros per kilowatt-hour, ${difference(max)} relative to the daily average">${max.toFixed(3)} (${difference(max)})</span></div>
         </div>
       </section>`);
       data.forEach((item, index) => {
@@ -89,7 +89,7 @@ class LuminusBelpexCard extends HTMLElement {
         const hour = Number(label.slice(0, 2));
         if (label.endsWith(":00") && hour % 2 === 0 && !shownLabels.has(label)) {
           const labelY = hour % 4 === 0 ? 380 : 406;
-          chartParts.push(`<text x="${x}" y="${labelY}">${label}</text>`);
+          chartParts.push(`<text x="${x}" y="${labelY}">${label.slice(0, 2)}</text>`);
           shownLabels.add(label);
         }
         const start = Date.parse(item.start);
