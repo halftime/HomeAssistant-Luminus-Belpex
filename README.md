@@ -10,6 +10,9 @@ dividing by 1,000. These are wholesale market prices, **not your electricity
 bill**: VAT, grid charges, taxes, and your contract's price formula are not
 included. Tomorrow's prices normally appear after 14:00 Brussels time.
 
+<img width="386" height="410" alt="image" src="https://github.com/user-attachments/assets/4b7fd46c-1698-43ed-9588-c04283c991f5" />
+
+
 ## Install with HACS
 
 1. In HACS, choose **Custom repositories**, add
