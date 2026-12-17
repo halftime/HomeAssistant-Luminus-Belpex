@@ -26,8 +26,16 @@ class LuminusBelpexCard extends HTMLElement {
       return `<section><h3>${title}</h3><p>Prices not available yet.</p></section>`;
     }
     const prices = data.map((item) => Number(item.price));
-    const low = Math.min(0, ...prices);
-    const high = Math.max(0, ...prices);
+    const min = Math.min(...prices);
+    const max = Math.max(...prices);
+    const average = prices.reduce((sum, price) => sum + price, 0) / prices.length;
+    const difference = (price) => {
+      if (average === 0) return "n/a";
+      const percent = (price - average) / Math.abs(average) * 100;
+      return `${percent > 0 ? "+" : ""}${percent.toFixed(1)}%`;
+    };
+    const low = Math.min(0, min);
+    const high = Math.max(0, max);
     const range = high - low || 1;
     const width = 560;
     const top = 10;
@@ -45,7 +53,8 @@ class LuminusBelpexCard extends HTMLElement {
       const y = top + ((high - Math.max(value, 0)) / range) * height;
       const barHeight = Math.abs(value) / range * height;
       const label = `${timeFormat.format(new Date(item.start))}: ${value.toFixed(5)} €/kWh`;
-      return `<rect x="${index * barWidth + 1}" y="${y}" width="${Math.max(1, barWidth - 2)}" height="${barHeight}" rx="1"><title>${label}</title></rect>`;
+      const kind = min === max ? "" : value === min ? "min" : value === max ? "max" : "";
+      return `<rect class="${kind}" x="${index * barWidth + 1}" y="${y}" width="${Math.max(1, barWidth - 2)}" height="${barHeight}" rx="1"><title>${label}</title></rect>`;
     }).join("");
     const ticks = data.map((item, index) => {
       const label = timeFormat.format(new Date(item.start));
@@ -54,7 +63,11 @@ class LuminusBelpexCard extends HTMLElement {
     }).join("");
     return `<section>
       <h3>${title} <small>${dateFormat.format(new Date(data[0].start))}</small></h3>
-      <div class="range">Min ${Math.min(...prices).toFixed(5)} · Max ${Math.max(...prices).toFixed(5)} €/kWh</div>
+      <div class="range">
+        <span class="min">Min ${min.toFixed(5)} (${difference(min)})</span> ·
+        <span class="max">Max ${max.toFixed(5)} (${difference(max)})</span> €/kWh
+        <div>Average ${average.toFixed(5)} €/kWh · change vs daily average</div>
+      </div>
       <svg viewBox="0 0 560 158" role="img" aria-label="${title} hourly prices, euros per kilowatt-hour">
         <line x1="0" x2="560" y1="${zero}" y2="${zero}"></line>${bars}${ticks}
       </svg>
@@ -84,6 +97,10 @@ class LuminusBelpexCard extends HTMLElement {
       section p, p { color: var(--secondary-text-color); }
       svg { display: block; width: 100%; overflow: visible; margin-top: 8px; }
       rect { fill: var(--primary-color, #03a9f4); }
+      .min { color: var(--success-color, #4caf50); }
+      .max { color: var(--error-color, #f44336); }
+      rect.min { fill: var(--success-color, #4caf50); }
+      rect.max { fill: var(--error-color, #f44336); }
       line { stroke: var(--secondary-text-color, #888); stroke-width: 1; }
       text { fill: var(--secondary-text-color, #888); font-size: 12px; }
     </style><ha-card><h2>Luminus Belpex</h2>${content}</ha-card>`;

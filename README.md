@@ -29,7 +29,7 @@ catalog requires a separate submission and approval. Alternatively, copy
    **JavaScript module**. The integration serves this file after setup:
 
    ```text
-   /luminus_belpex/luminus-belpex-card.js?v=1.0.0
+   /luminus_belpex/luminus-belpex-card.js?v=1.0.2
    ```
 
    If resources are managed in YAML, add it under `lovelace.resources` instead.
@@ -43,6 +43,14 @@ catalog requires a separate submission and approval. Alternatively, copy
 
    Use the actual entity ID shown in Home Assistant if yours differs. Hover over
    a bar to see its hour and exact price. Hours are in Europe/Brussels time.
+
+For each day, the minimum is green and the maximum is red. Percentages compare
+each extreme with that day's hourly average: `(price - average) / |average|`.
+When the average is zero, the percentage is not available. If all hourly prices
+are equal, the bars keep their normal color.
+
+After upgrading an existing installation, change the resource URL's version to
+`?v=1.0.2` and reload the browser to avoid a cached card.
 
 The current-price sensor refreshes on the hour; source data is polled every
 15 minutes. Its `today` and `tomorrow` attributes contain timestamped prices
