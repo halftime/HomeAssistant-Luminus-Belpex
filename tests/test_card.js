@@ -32,6 +32,10 @@ card.hass = {
 };
 assert.match(card.shadowRoot.innerHTML, /-0.013/);
 assert.match(card.shadowRoot.innerHTML, /Prices not available yet/);
+let graph = card.shadowRoot.innerHTML.match(/<svg[\s\S]*?<\/svg>/)[0];
+assert.match(graph, /viewBox="0 0 500 250"/);
+assert.match(graph, /class="day-divider" x1="20"/);
+assert.equal([...graph.matchAll(/<rect /g)].length, 1);
 
 function price(hour, value) {
   return { start: `2026-12-17T${hour}:00:00+01:00`, price: value };
@@ -83,27 +87,34 @@ card.hass = {
 const html = card.shadowRoot.innerHTML;
 assert.match(html, /0\.123 <span>€/);
 const graphs = [...html.matchAll(/<svg[\s\S]*?<\/svg>/g)].map((match) => match[0]);
-const baseline = (graph) => graph.match(/<line[^>]* y1="([^"]+)"/)[1];
+assert.equal(graphs.length, 1);
+assert.match(graphs[0], /viewBox="0 0 100 250"/);
+assert.match(graphs[0], /class="day-divider" x1="40"/);
 const heights = (graph) => [...graph.matchAll(/<rect[^>]* height="([^"]+)"/g)].map((match) => Number(match[1]));
-assert.equal(baseline(graphs[0]), baseline(graphs[1]));
-assert.equal(heights(graphs[0])[0], heights(graphs[1])[1]);
-assert.ok(heights(graphs[0])[1] < heights(graphs[1])[2]);
+assert.equal(heights(graphs[0])[0], heights(graphs[0])[3]);
+assert.ok(heights(graphs[0])[1] < heights(graphs[0])[4]);
 
 const realNow = Date.now;
 try {
   Date.now = () => Date.parse("2026-12-17T00:30:00+01:00");
   card._render();
-  const markedGraphs = [...card.shadowRoot.innerHTML.matchAll(/<svg[\s\S]*?<\/svg>/g)]
-    .map((match) => match[0]);
-  const marker = markedGraphs[0].match(/class="now-line" x1="([^"]+)"/);
+  const markedGraph = card.shadowRoot.innerHTML.match(/<svg[\s\S]*?<\/svg>/)[0];
+  const marker = markedGraph.match(/class="now-line" x1="([^"]+)"/);
   assert.ok(marker);
-  assert.equal(Number(marker[1]), 140);
-  assert.doesNotMatch(markedGraphs[1], /class="now-line"/);
+  assert.equal(Number(marker[1]), 10);
+  assert.equal([...markedGraph.matchAll(/class="now-line"/g)].length, 1);
 
   Date.now = () => Date.parse("2026-12-17T01:15:00+01:00");
   card._render();
   const moved = card.shadowRoot.innerHTML.match(/class="now-line" x1="([^"]+)"/);
-  assert.equal(Number(moved[1]), 350);
+  assert.equal(Number(moved[1]), 25);
 } finally {
   Date.now = realNow;
 }
+
+const dstDay = Array.from({ length: 23 }, (_, i) => price("00", i / 100));
+const nextDay = Array.from({ length: 25 }, (_, i) => price("01", i / 100));
+graph = card._chart(dstDay, nextDay).match(/<svg[\s\S]*?<\/svg>/)[0];
+assert.match(graph, /viewBox="0 0 960 250"/);
+assert.match(graph, /class="day-divider" x1="460"/);
+assert.equal([...graph.matchAll(/<rect /g)].length, 48);
