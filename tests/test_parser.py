@@ -38,6 +38,22 @@ class PriceParserTests(unittest.TestCase):
         )
         self.assertEqual(data["2026-12-18"], [])
 
+    def test_tbd_tomorrow_preserves_today(self):
+        html = table("18/12/’26", "19/12/’26", range(24), False).replace(
+            "<td>-</td>", "<td>tbd</td>"
+        )
+        data = parser.parse_prices(html, date(2026, 12, 18))
+        self.assertEqual(len(data["2026-12-18"]), 24)
+        self.assertEqual(data["2026-12-18"][0]["price"], 0.1175)
+        self.assertEqual(data["2026-12-19"], [])
+
+    def test_unrecognized_price_still_fails(self):
+        html = table("18/12/’26", "19/12/’26", range(24), False).replace(
+            "<td>-</td>", "<td>unexpected</td>"
+        )
+        with self.assertRaisesRegex(ValueError, "Unrecognized price"):
+            parser.parse_prices(html, date(2026, 12, 18))
+
     def test_stale_or_incomplete_today_fails(self):
         with self.assertRaises(ValueError):
             parser.parse_prices(table("16/12/’26", "17/12/’26", range(24)), date(2026, 12, 18))

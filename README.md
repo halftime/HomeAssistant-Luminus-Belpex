@@ -32,7 +32,7 @@ catalog requires a separate submission and approval. Alternatively, copy
    **JavaScript module**. The integration serves this file after setup:
 
    ```text
-   /luminus_belpex/luminus-belpex-card.js?v=1.0.9
+   /luminus_belpex/luminus-belpex-card.js?v=1.0.10
    ```
 
    If resources are managed in YAML, add it under `lovelace.resources` instead.
@@ -62,11 +62,13 @@ When the average is zero, the percentage is not available. If all hourly prices
 are equal, the bars keep their normal color.
 
 After upgrading an existing installation, change the resource URL's version to
-`?v=1.0.9` and reload the browser to avoid a cached card.
+`?v=1.0.10` and reload the browser to avoid a cached card.
 
 The current-price sensor refreshes on the hour; source data is polled every
 15 minutes. Its `today` and `tomorrow` attributes contain timestamped prices
 for automations. `tomorrow_available` is false until a complete set is published.
 If the page changes or today's prices cannot be read, the sensor becomes
-unavailable instead of reporting old prices. On daylight-saving transition days,
+unavailable instead of reporting old prices. Luminus's `tbd` placeholders are
+treated as unpublished, so today's prices remain available before tomorrow's
+are released. On daylight-saving transition days,
 ambiguous or incomplete source data is rejected rather than guessed.

@@ -102,7 +102,7 @@ def parse_prices(html, today):
                     continue
                 index = columns[day]
                 cell = row[index].strip() if index < len(row) else ""
-                if not cell or cell in ("-", "–", "—"):
+                if not cell or cell in ("-", "–", "—") or cell.casefold() == "tbd":
                     continue
                 price = PRICE.fullmatch(cell)
                 if not price:

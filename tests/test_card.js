@@ -128,7 +128,21 @@ assert.match(graph, /class="day-divider" x1="460"/);
 assert.equal([...graph.matchAll(/<rect /g)].length, 48);
 
 const day = Array.from({ length: 24 }, (_, hour) => price(String(hour).padStart(2, "0"), 0.1));
+for (const tomorrow of [[], undefined, null]) {
+  const todayOnly = card._chart(day, tomorrow);
+  assert.match(todayOnly, /viewBox="0 0 960 420"/);
+  assert.match(todayOnly, /grid-template-columns: 480fr 480fr/);
+  assert.equal([...todayOnly.matchAll(/<rect /g)].length, 24);
+  assert.equal([...todayOnly.matchAll(/<section>/g)].length, 2);
+  assert.match(todayOnly, /<h3>Tomorrow<\/h3><p>Prices not available yet\.<\/p>/);
+  assert.match(todayOnly, /class="day-divider" x1="480"/);
+  assert.ok([...todayOnly.matchAll(/<rect[^>]* x="([^"]+)"/g)]
+    .every((match) => Number(match[1]) < 480));
+}
+
 graph = card._chart(day, day).match(/<svg[\s\S]*?<\/svg>/)[0];
+assert.match(graph, /viewBox="0 0 960 420"/);
+assert.match(graph, /class="day-divider" x1="480"/);
 const labels = [...graph.matchAll(/<text[^>]*>([^<]+)<\/text>/g)].map((match) => match[1]);
 assert.deepEqual(labels, [
   "00", "02", "04", "06", "08", "10", "12", "14", "16", "18", "20", "22",
