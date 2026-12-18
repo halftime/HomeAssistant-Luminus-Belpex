@@ -8,7 +8,7 @@ today's and tomorrow's hourly Belpex H prices from [Luminus](https://my.luminusb
 No account or additional graph card is needed.
 
 The sensor and graph show **€/kWh**, converted from the published €/MWh. 
-These are wholesale market prices, **not your electricity bill**: (VAT, grid charges, taxes, and your contract's price formula are notincluded.)
+These are wholesale market prices, **not your electricity bill**: (VAT, grid charges, taxes, and your contract's price formula are not included.)
 
 Tomorrow's prices normally appear after 14:00 Brussels time.
 
