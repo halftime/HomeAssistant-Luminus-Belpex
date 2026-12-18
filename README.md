@@ -32,7 +32,7 @@ catalog requires a separate submission and approval. Alternatively, copy
    **JavaScript module**. The integration serves this file after setup:
 
    ```text
-   /luminus_belpex/luminus-belpex-card.js?v=1.0.10
+   /luminus_belpex/luminus-belpex-card.js?v=1.0.11
    ```
 
    If resources are managed in YAML, add it under `lovelace.resources` instead.
@@ -50,6 +50,7 @@ catalog requires a separate submission and approval. Alternatively, copy
 The card rounds displayed prices to three decimal places; the sensor attributes
 retain their original precision. Today and tomorrow share one timeline and
 vertical scale; tomorrow's half remains empty until its prices are available.
+A solid white divider runs between the days through the summaries and graph.
 The time axis shows hours (such as `02` for 02:00) every two hours. A dotted
 vertical line marks the current time and updates every minute.
 
@@ -62,7 +63,7 @@ When the average is zero, the percentage is not available. If all hourly prices
 are equal, the bars keep their normal color.
 
 After upgrading an existing installation, change the resource URL's version to
-`?v=1.0.10` and reload the browser to avoid a cached card.
+`?v=1.0.11` and reload the browser to avoid a cached card.
 
 The current-price sensor refreshes on the hour; source data is polled every
 15 minutes. Its `today` and `tomorrow` attributes contain timestamped prices

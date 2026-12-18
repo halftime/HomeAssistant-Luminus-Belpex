@@ -99,10 +99,10 @@ class LuminusBelpexCard extends HTMLElement {
         }
       });
     });
-    return `<div class="day-summaries" style="grid-template-columns: ${firstWidth}fr ${width - firstWidth}fr">${summaries.join("")}</div>
+    return `<div class="day-summaries" style="grid-template-columns: ${firstWidth}fr ${width - firstWidth}fr; --day-divider-position: ${firstWidth / width * 100}%">${summaries.join("")}</div>
       <svg viewBox="0 0 ${width} 420" role="img" aria-label="Today and tomorrow hourly prices, euros per kilowatt-hour">
         <line x1="0" x2="${width}" y1="${zero}" y2="${zero}"></line>
-        <line class="day-divider" x1="${firstWidth}" x2="${firstWidth}" y1="${top}" y2="${top + height}"></line>
+        <line class="day-divider" x1="${firstWidth}" x2="${firstWidth}" y1="0" y2="${top + height}"></line>
         ${chartParts.join("")}
       </svg>
     `;
@@ -129,7 +129,8 @@ class LuminusBelpexCard extends HTMLElement {
       h3 { font-size: 16px; margin: 18px 0 4px; }
       small, .range, .current span { color: var(--secondary-text-color); font-size: 12px; font-weight: normal; }
       .current { font-size: 24px; font-weight: 600; }
-      .day-summaries { display: grid; gap: 8px; }
+      .day-summaries { display: grid; gap: 8px; position: relative; }
+      .day-summaries::after { content: ""; position: absolute; top: 0; bottom: -8px; left: var(--day-divider-position); border-left: 2px solid #fff; transform: translateX(-50%); pointer-events: none; }
       .day-summaries section { min-width: 0; }
       section p, p { color: var(--secondary-text-color); }
       svg { display: block; width: 100%; overflow: visible; margin-top: 8px; }
@@ -140,7 +141,7 @@ class LuminusBelpexCard extends HTMLElement {
       rect.max { fill: var(--error-color, #f44336); }
       line { stroke: var(--secondary-text-color, #888); stroke-width: 1; }
       .now-line { stroke: var(--primary-text-color, #fff); stroke-width: 2; stroke-dasharray: 4 3; }
-      .day-divider { stroke-dasharray: 4 4; }
+      .day-divider { stroke: #fff; stroke-width: 2; stroke-dasharray: none; vector-effect: non-scaling-stroke; }
       text { fill: var(--secondary-text-color, #888); font-size: 22px; }
     </style><ha-card><h2>Luminus Belpex</h2>${content}</ha-card>`;
   }
