@@ -1,16 +1,16 @@
 # Luminus Belpex for Home Assistant
 
+<img width="394" height="341" alt="image" src="https://github.com/user-attachments/assets/66fe6fb2-8453-4caa-903a-2cdbdeff6784" />
+
+
 An unofficial Home Assistant custom integration and dashboard card showing
-today's and tomorrow's hourly Belpex H prices from
-[Luminus](https://my.luminusbusiness.be/market-info/nl/dynamic-prices/).
+today's and tomorrow's hourly Belpex H prices from [Luminus](https://my.luminusbusiness.be/market-info/nl/dynamic-prices/).
 No account or additional graph card is needed.
 
-The sensor and graph show **€/kWh**, converted from the published €/MWh by
-dividing by 1,000. These are wholesale market prices, **not your electricity
-bill**: VAT, grid charges, taxes, and your contract's price formula are not
-included. Tomorrow's prices normally appear after 14:00 Brussels time.
+The sensor and graph show **€/kWh**, converted from the published €/MWh. 
+These are wholesale market prices, **not your electricity bill**: (VAT, grid charges, taxes, and your contract's price formula are notincluded.)
 
-<img width="386" height="410" alt="image" src="https://github.com/user-attachments/assets/4b7fd46c-1698-43ed-9588-c04283c991f5" />
+Tomorrow's prices normally appear after 14:00 Brussels time.
 
 
 ## Install with HACS
