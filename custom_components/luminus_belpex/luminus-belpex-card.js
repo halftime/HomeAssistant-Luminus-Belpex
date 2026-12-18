@@ -140,7 +140,7 @@ class LuminusBelpexCard extends HTMLElement {
       rect.min { fill: var(--success-color, #4caf50); }
       rect.max { fill: var(--error-color, #f44336); }
       line { stroke: var(--secondary-text-color, #888); stroke-width: 1; }
-      .now-line { stroke: var(--primary-text-color, #fff); stroke-width: 2; stroke-dasharray: 4 3; }
+      .now-line { stroke: var(--primary-text-color, #fff); stroke-width: 4; stroke-dasharray: 8 6; }
       .day-divider { stroke: #fff; stroke-width: 2; stroke-dasharray: none; vector-effect: non-scaling-stroke; }
       text { fill: var(--secondary-text-color, #888); font-size: 22px; }
     </style><ha-card><h2>Luminus Belpex</h2>${content}</ha-card>`;

@@ -32,7 +32,7 @@ catalog requires a separate submission and approval. Alternatively, copy
    **JavaScript module**. The integration serves this file after setup:
 
    ```text
-   /luminus_belpex/luminus-belpex-card.js?v=1.0.11
+   /luminus_belpex/luminus-belpex-card.js?v=1.0.12
    ```
 
    If resources are managed in YAML, add it under `lovelace.resources` instead.
@@ -63,7 +63,7 @@ When the average is zero, the percentage is not available. If all hourly prices
 are equal, the bars keep their normal color.
 
 After upgrading an existing installation, change the resource URL's version to
-`?v=1.0.11` and reload the browser to avoid a cached card.
+`?v=1.0.12` and reload the browser to avoid a cached card.
 
 The current-price sensor refreshes on the hour; source data is polled every
 15 minutes. Its `today` and `tomorrow` attributes contain timestamped prices
