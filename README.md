@@ -12,19 +12,10 @@ These are wholesale market prices, **not your electricity bill**: (VAT, grid cha
 
 Tomorrow's prices normally appear after 14:00 Brussels time.
 
+## Install from Marketplace
 
-## Install with HACS
-
-1. In HACS, choose **Custom repositories**, add
-   `https://github.com/halftime/HomeAssistant-Luminus-Belpex` with category
-   **Integration**, and download **Luminus Belpex**.
-2. Restart Home Assistant. Under **Settings → Devices & services → Add
-   integration**, add **Luminus Belpex**.
-
-It will be available via that custom repository; listing in the public HACS
-catalog requires a separate submission and approval. Alternatively, copy
-`custom_components/luminus_belpex` into Home Assistant's
-`config/custom_components` directory and restart.
+1. Settings > Marketplace > top right add from link `https://github.com/halftime/HomeAssistant-Luminus-Belpex`
+2. Restart HA 
 
 ## Add the graph
 
